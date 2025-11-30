@@ -1,0 +1,451 @@
+Happy birthday 
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Day — Mehwish 🎉</title>
+  <meta name="description" content="A little surprise page for Mehwish" />
+  <style>
+    /* Reset + base */
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ff6b9f;
+      --accent-2:#ffd166;
+      --glass: rgba(255,255,255,0.06);
+      --text:#f8fafc;
+      --muted: rgba(248,250,252,0.7);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,107,159,0.06), transparent 8%),
+                  radial-gradient(900px 400px at 90% 90%, rgba(255,209,102,0.035), transparent 8%),
+                  var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+
+    /* card */
+    .card{
+      width:100%;
+      max-width:980px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:20px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      position:relative;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:20px;
+      align-items:center;
+    }
+
+    /* left column */
+    .main{
+      padding:20px 16px;
+    }
+    .badge{
+      display:inline-block;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#081019;
+      font-weight:700;
+      padding:6px 12px;
+      border-radius:999px;
+      font-size:13px;
+      letter-spacing:0.6px;
+      box-shadow:0 6px 18px rgba(255,107,159,0.12);
+    }
+    h1{
+      margin:12px 0 6px;
+      font-size:44px;
+      line-height:1.02;
+      letter-spacing:-0.02em;
+    }
+    .sub{
+      color:var(--muted);
+      margin-bottom:16px;
+    }
+
+    /* message box */
+    .message{
+      background:var(--glass);
+      border-radius:14px;
+      padding:18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+      font-size:16px;
+      color:var(--muted);
+    }
+
+    .actions{
+      margin-top:16px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .btn{
+      background:linear-gradient(90deg,var(--accent),#ff4f88);
+      color:#081019;
+      border:none;
+      padding:12px 18px;
+      border-radius:12px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 8px 20px rgba(255,107,159,0.12);
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--text);
+      border: 1px solid rgba(255,255,255,0.06);
+      font-weight:600;
+    }
+
+    /* right column */
+    .right{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:8px;
+    }
+    .photo{
+      width:100%;
+      max-width:360px;
+      height:360px;
+      border-radius:16px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 6px 18px rgba(2,6,23,0.6);
+    }
+    .photo img{width:100%; height:100%; object-fit:cover; display:block}
+    .photo .overlay{
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.25));
+    }
+    .photo .caption{
+      position:absolute;
+      bottom:14px;
+      left:16px;
+      right:16px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:var(--text);
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+
+    /* hearts container */
+    .hearts{ position:absolute; inset:0; pointer-events:none; overflow:hidden }
+
+    /* heart element */
+    .heart{
+      position:absolute;
+      width:18px;
+      height:18px;
+      transform:rotate(45deg);
+      left:50%;
+      top:50%;
+      opacity:0.95;
+    }
+    .heart:before,
+    .heart:after{
+      content:"";
+      position:absolute;
+      width:18px;
+      height:18px;
+      border-radius:50%;
+      background:linear-gradient(180deg,var(--accent),#ff3a7a);
+      left:0; top:0;
+    }
+    .heart:after{
+      left:-9px;
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr; padding:18px}
+      .right{order:-1; margin-bottom:10px}
+      h1{font-size:34px}
+      .photo{height:300px}
+    }
+
+    /* simple confetti canvas fullscreen (on top) */
+    #confettiCanvas{
+      position: absolute;
+      inset:0;
+      pointer-events:none;
+    }
+
+    /* typewriter small */
+    .typewriter{
+      display:inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+      font-size:14px;
+      color:var(--muted);
+      margin-top:10px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="card" id="pageCard" aria-live="polite">
+    <div class="main">
+      <span class="badge">A little surprise</span>
+      <h1>Happy Day, <span id="nameTitle">Mehwish</span> 🎉</h1>
+      <div class="sub">Today is for you — I made this tiny page to put a smile on your face.</div>
+
+      <div class="message" id="mainMessage">
+        Hey <strong>Mehwish</strong> — wishing you a day filled with joy, laughter, and small sweet moments.
+        <div style="margin-top:12px; font-size:14px; color:var(--muted)">
+          Click the pink button to reveal a little message ♥
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="revealBtn">Reveal message</button>
+        <button class="btn secondary" id="musicBtn">Play music ▶</button>
+        <button class="btn secondary" id="downloadBtn" title="Save as a file">Save page</button>
+      </div>
+
+      <div class="typewriter" id="typewriter">Made with ❤️ for Mehwish — tap reveal to see more.</div>
+    </div>
+
+    <div class="right">
+      <div class="photo" role="img" aria-label="Photo for Mehwish">
+        <!-- placeholder image; you can replace src with any image url -->
+        <img id="heroImg" src="https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=6bd9c0a4951d3f3b69e3a12c9b9a9c1b" alt="Celebration image">
+        <div class="overlay"></div>
+        <div class="caption">
+          <div>For <strong>Mehwish</strong></div>
+          <div id="smallDate"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- floating visuals -->
+    <div class="hearts" id="heartsContainer" aria-hidden="true"></div>
+    <canvas id="confettiCanvas"></canvas>
+  </div>
+
+  <!-- hidden audio (user must press) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="https://cdn.jsdelivr.net/gh/anars/blank-audio@master/1-second-of-silence.mp3" type="audio/mpeg">
+    <!-- Replace the src above with a URL to a music file (mp3) you own or are allowed to use -->
+  </audio>
+
+  <script>
+    // All names already set to "Mehwish".
+    const NAME = "Mehwish";
+
+    // Update date
+    document.getElementById('smallDate').textContent = new Date().toLocaleDateString();
+
+    // Reveal button -> shows a personalized message and triggers confetti + hearts
+    const revealBtn = document.getElementById('revealBtn');
+    const mainMessage = document.getElementById('mainMessage');
+    const typewriter = document.getElementById('typewriter');
+    const heartsContainer = document.getElementById('heartsContainer');
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const musicBtn = document.getElementById('musicBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    let revealed = false;
+
+    revealBtn.addEventListener('click', () => {
+      if (revealed) return;
+      revealed = true;
+      revealBtn.textContent = "Sent ♥";
+      mainMessage.innerHTML = `
+        <strong>Dear ${NAME},</strong><br><br>
+        I hope this surprise brought a smile to your face. You are amazing, kind, and wonderful — thank you for being you.
+        <br><br>
+        With love,<br><em>Someone who cares</em>
+      `;
+      startHearts();
+      startConfetti();
+      animateTypewriter(`A small note for you, ${NAME}: may today be beautiful.`);
+      // auto play music if browser allows (many block autoplay) — user can press play
+      try { bgMusic.play().catch(()=>{}); } catch(e){}
+    });
+
+    // Music button toggles
+    musicBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play().catch(()=>{});
+        musicBtn.textContent = "Pause music ⏸";
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = "Play music ▶";
+      }
+    });
+
+    // Download: save the current HTML to a file (simple client-side)
+    downloadBtn.addEventListener('click', () => {
+      const html = '<!doctype html>\\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'mehwish-surprise.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // typewriter effect
+    function animateTypewriter(text, speed = 28){
+      typewriter.textContent = "";
+      let i = 0;
+      const t = setInterval(()=>{
+        typewriter.textContent += text[i] ?? '';
+        i++;
+        if (i>text.length){ clearInterval(t); }
+      }, speed);
+    }
+
+    // HEARTS: create floating hearts at random positions
+    function startHearts(){
+      const amount = 20;
+      for (let i=0;i<amount;i++){
+        createHeart(i*120);
+      }
+    }
+    function createHeart(delay){
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      const size = 12 + Math.round(Math.random()*28);
+      heart.style.width = size + 'px';
+      heart.style.height = size + 'px';
+      heart.style.left = (10 + Math.random()*80) + '%';
+      heart.style.top = (80 + Math.random()*20) + '%';
+      heart.style.opacity = (0.6 + Math.random()*0.4);
+      heartsContainer.appendChild(heart);
+
+      const floatUp = heart.animate([
+        { transform: 'translateY(0) scale(1) rotate(45deg)', opacity: heart.style.opacity },
+        { transform: `translateY(-420px) scale(${1+Math.random()*0.6}) rotate(45deg)`, opacity: 0 }
+      ], {
+        duration: 4000 + Math.random()*3000,
+        easing: 'cubic-bezier(.2,.8,.2,1)',
+        delay: Math.random()*delay
+      });
+
+      floatUp.onfinish = ()=> heart.remove();
+      // repeat hearts
+      setTimeout(()=> createHeart(0), 2500 + Math.random()*1200);
+    }
+
+    // CONFETTI: simple particle system
+    (function initConfetti(){
+      const ctx = confettiCanvas.getContext('2d');
+      let W = confettiCanvas.width = window.innerWidth;
+      let H = confettiCanvas.height = window.innerHeight;
+      let pieces = [];
+
+      window.addEventListener('resize', ()=>{
+        W = confettiCanvas.width = window.innerWidth;
+        H = confettiCanvas.height = window.innerHeight;
+      });
+
+      function ConfettiPiece(){
+        this.x = Math.random()*W;
+        this.y = Math.random()*-H*0.5;
+        this.w = 6 + Math.random()*10;
+        this.h = 8 + Math.random()*14;
+        this.vx = -2 + Math.random()*4;
+        this.vy = 2 + Math.random()*6;
+        this.r = Math.random()*360;
+        this.o = 0.9;
+        this.color = ["#ff6b9f","#ffd166","#7ce7c9","#9fd1ff"][Math.floor(Math.random()*4)];
+      }
+      ConfettiPiece.prototype.update = function(){
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy *= 1.005;
+        this.r += 3;
+        if (this.y > H + 20) {
+          this.y = -10;
+          this.x = Math.random()*W;
+        }
+      }
+      ConfettiPiece.prototype.draw = function(){
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.r * Math.PI/180);
+        ctx.globalAlpha = this.o;
+        ctx.fillStyle = this.color;
+        ctx.fillRect(-this.w/2, -this.h/2, this.w, this.h);
+        ctx.restore();
+      }
+
+      function addPieces(n){
+        for (let i=0;i<n;i++) pieces.push(new ConfettiPiece());
+        // limit length
+        if (pieces.length > 300) pieces = pieces.slice(-300);
+      }
+
+      let animId = null;
+      function loop(){
+        ctx.clearRect(0,0,W,H);
+        for (let p of pieces){ p.update(); p.draw(); }
+        animId = requestAnimationFrame(loop);
+      }
+
+      // expose start function
+      window.startConfetti = function(){
+        addPieces(120);
+        if (!animId) loop();
+        // stop after some time
+        setTimeout(()=> {
+          // slowly fade out
+          (function reduce(){
+            for (let i=0;i<20;i++) pieces.pop();
+            if (pieces.length>0) setTimeout(reduce, 350);
+          })();
+        }, 5000);
+      }
+    })();
+
+    // convenience: call from outside
+    function startConfetti(){ if (window.startConfetti) window.startConfetti(); }
+
+    // small accessibility improvement: set focus to main panel
+    document.getElementById('pageCard').setAttribute('tabindex','-1');
+    document.getElementById('pageCard').focus();
+
+    // Replace name in all other visible places (if you want to update programmatically)
+    (function replaceNamesToMehwish(){
+      const all = document.querySelectorAll('body *');
+      all.forEach(node=>{
+        if (node.children.length === 0 && node.nodeType === Node.ELEMENT_NODE) {
+          // text nodes
+          node.childNodes.forEach(n=>{
+            if (n.nodeType === Node.TEXT_NODE){
+              const txt = n.textContent;
+              // replace anuradha or anjli (case-insensitive) with Mehwish
+              let newTxt = txt.replace(/anuradha/ig, NAME).replace(/anjli/ig, NAME);
+              if (newTxt !== txt) n.textContent = newTxt;
+            }
+          });
+        }
+      });
+    })();
+
+  </script>
+</body>
+</html>
